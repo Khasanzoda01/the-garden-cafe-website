@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* The Garden Cafe — Rich luxury garden palette */
+  --color-gc-forest-950: #05140f;
+  --color-gc-forest-900: #0a281e;
+  --color-gc-forest-800: #0f3d2e;
+  --color-gc-forest-700: #164c3a;
+  --color-gc-forest-600: #1e5d48;
+
+  --color-gc-sage-400: #6b9e7c;
+  --color-gc-sage-300: #8bb99a;
+  --color-gc-sage-500: #4f7a60;
+  --color-gc-sage-200: #b8d4c0;
+
+  --color-gc-champagne-400: #c9a962;
+  --color-gc-champagne-300: #dec58a;
+  --color-gc-champagne-500: #b08d4b;
+  --color-gc-champagne-600: #967a3e;
+
+  --color-gc-cream: #f5f0e6;
+  --color-gc-cream-100: #faf9f6;
+  --color-gc-charcoal: #0a0f0c;
+  --color-gc-charcoal-800: #0f1813;
+
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-playfair);
+
+  --color-background: var(--color-gc-forest-950);
+  --color-foreground: var(--color-gc-cream-100);
+}
+
+:root {
+  --background: #05140f;
+  --foreground: #faf9f6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Luxury serif utility */
+.font-serif {
+  font-family: var(--font-playfair), ui-serif, Georgia, serif;
+}
+
+.font-display {
+  font-family: var(--font-playfair), ui-serif, Georgia, serif;
+  letter-spacing: 0.08em;
+}
+
+/* Text balance utility */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Champagne glow text */
+.text-glow-gold {
+  text-shadow: 0 0 30px rgba(201, 169, 98, 0.45), 0 0 60px rgba(201, 169, 98, 0.18);
+}
+
+.text-glow-sage {
+  text-shadow: 0 0 30px rgba(107, 158, 124, 0.4), 0 0 60px rgba(107, 158, 124, 0.15);
+}
+
+/* Glassmorphism card base */
+.glass-card {
+  background: rgba(13, 34, 25, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(201, 169, 98, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.glass-card-hover {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.glass-card-hover:hover {
+  transform: translateY(-6px) scale(1.01);
+  border-color: rgba(201, 169, 98, 0.4);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.45), 0 0 32px rgba(201, 169, 98, 0.15);
+}
+
+/* Shimmer / liquid CTA animation */
+@keyframes liquidShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.liquid-shimmer {
+  background: linear-gradient(
+    90deg,
+    #1e5d48 0%,
+    #c9a962 25%,
+    #dec58a 50%,
+    #c9a962 75%,
+    #1e5d48 100%
+  );
+  background-size: 200% 100%;
+  animation: liquidShimmer 3s linear infinite;
+}
+
+/* Soft floating particles */
+@keyframes floatParticle {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-24px) translateX(14px);
+    opacity: 0.85;
+  }
+}
+
+.animate-float-particle {
+  animation: floatParticle var(--float-duration, 7s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+/* Twinkle fairy lights */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle var(--twinkle-duration, 3s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+/* Aurora / flowing gradient overlay */
+@keyframes auroraFlow {
+  0% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  50% {
+    transform: translateX(-30%) rotate(3deg);
+  }
+  100% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+}
+
+.animate-aurora {
+  animation: auroraFlow 20s ease-in-out infinite;
+}
+
+/* Gentle reveal */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Pulse glow for CTA */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(201, 169, 98, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 32px 10px rgba(201, 169, 98, 0.25);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.8s ease-in-out infinite;
+}
+
+/* Scroll indicator bounce */
+@keyframes bounceSoft {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+.animate-bounce-soft {
+  animation: bounceSoft 2s ease-in-out infinite;
+}
+
+/* Timeline connector shimmer */
+@keyframes timelineShimmer {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 200%;
+  }
+}
+
+.animate-timeline-shimmer {
+  background: linear-gradient(
+    180deg,
+    rgba(201, 169, 98, 0.15) 0%,
+    rgba(201, 169, 98, 0.9) 50%,
+    rgba(201, 169, 98, 0.15) 100%
+  );
+  background-size: 100% 200%;
+  animation: timelineShimmer 3s linear infinite;
+}
+
+/* Vine / organic decorative line */
+@keyframes vineGrow {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
